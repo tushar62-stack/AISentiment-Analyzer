@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>AI Sentiment Analyzer - Social Media & Product Review Analysis</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <strong style="font-size: 18px;">🤖 AI-BASED SENTIMENT ANALYZER PROJECT</strong><br>
+            <span style="font-size: 14px; opacity: 0.9;">Analyze social media or product reviews to determine user sentiment</span>
+        </div>
+        <h1>AI-Based Sentiment Analyzer</h1>
+        <p><strong>Description:</strong> Analyze social media or product reviews to determine user sentiment.</p>
+        <p><strong>Technologies:</strong> Python (Transformers, Hugging Face), Flask, MongoDB</p>
+        <p><strong>Outcome:</strong> Sentiment scoring (positive/negative/neutral) with visualized reports.</p>
+        <hr style="margin: 20px 0; border: 1px solid #ddd;">
+        
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #667eea;">
+            <h3 style="margin-top: 0;">📝 What Type of Text Should I Analyze?</h3>
+            <p><strong>This analyzer works best with:</strong></p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li><strong>Product Reviews:</strong> Customer feedback about products or services</li>
+                <li><strong>Social Media Posts:</strong> Tweets, Facebook posts, Instagram captions</li>
+                <li><strong>Customer Feedback:</strong> Comments, complaints, or testimonials</li>
+                <li><strong>Opinions:</strong> Any text expressing feelings, opinions, or experiences</li>
+            </ul>
+            <p><strong>Try these examples:</strong></p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                <button onclick="loadExample('positive')" style="background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 14px;">👍 Positive Example</button>
+                <button onclick="loadExample('negative')" style="background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 14px;">👎 Negative Example</button>
+                <button onclick="loadExample('neutral')" style="background: #ffc107; color: black; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 14px;">😐 Neutral Example</button>
+            </div>
+        </div>
+
+        <p><strong>Enter text below to analyze sentiment:</strong></p>
+        <textarea id="textInput" placeholder="Enter your text here... For example: 'This product is amazing! I love it so much. Highly recommended!'" rows="5"></textarea>
+        <br>
+        <button id="analyzeButton" onclick="analyzeText()" style="margin-top: 10px;">Analyze Sentiment</button>
+
+        <div id="resultBox" class="result" style="display:none;">
+            <h2>Result</h2>
+            <p><strong>Label:</strong> <span id="label"></span></p>
+            <p><strong>Score:</strong> <span id="score"></span></p>
+        </div>
+
+        <hr>
+
+        <h2>Sentiment Report</h2>
+        <div style="position: relative; height: 300px; margin: 20px 0;">
+            <canvas id="chartCanvas"></canvas>
+        </div>
+
+        <h2>Recent History</h2>
+        <ul id="historyList"></ul>
+
+    </div>
+
+    <script src="/static/main.js?v=3"></script>
+    <script>
+        function loadExample(type) {
+            const examples = {
+                positive: "This product is absolutely amazing! I've been using it for a week now and I'm completely satisfied. The quality is outstanding and it exceeded all my expectations. Highly recommended to everyone!",
+                negative: "I'm very disappointed with this purchase. The product arrived damaged and the customer service was terrible. They refused to help me and I had to return it. Waste of money!",
+                neutral: "I received the package yesterday. The item looks okay, nothing special. I haven't had a chance to use it yet, so I can't really say much about it. Will update after testing."
+            };
+            document.getElementById("textInput").value = examples[type];
+        }
+    </script>
+</body>
+</html>
